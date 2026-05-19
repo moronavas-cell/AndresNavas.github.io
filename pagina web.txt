@@ -1,712 +1,724 @@
-
-Conversación con Gemini
-creas una pagina fondo negro y imagenes de los titulos , de ventas de plataformas digitales en HTML editable que el nombre sea (PLATAFORMAS30DIAS que este grande y luminoso)  y que lleven cubículos de compra directo a un whatsapp en Rojo y blanco que con clic se muevan y se vean llamativos que puedan comprar Stella tv (morado) que tenas 4 opciones de compras 1 mes 3 meses 6 meses y 12 meses , Telelatino que tenas 4 opciones de compras 1 mes 3 meses 6 meses y 12 meses (Rojo) Netflix 1 pantalla $17.000 2 Pantallas $34.000 Amazon 1 pantalla $10.000 Generica 2 Pantallas  Original $13.000 Disney estándar 1 pantalla $11.000, Disney Premium 1 Pantallas $16.900 ,Max  Generico 1 pantalla 11.000 Max original 1 pantallas $14.000, Paramount,1 pantalla $10.000 Directv 1 pantalla $33.000 ,Crunchyroll 1 pantalla $10.000 , Plex 1 pantalla $14.000 , Vix 1 pantalla $10.000 , youtobe Premium 1 mes 14.500 2 meses 26.000, Spotify 1 mes 14.500 2 meses 26.000
-
-Aquí tienes el código HTML y CSS completo, todo en un solo archivo totalmente editable. He diseñado la página con un fondo negro profundo, un título gigante y luminoso con efecto de neón, y tarjetas ("cubículos") interactivas que se mueven (efecto de levitación y escala) al pasar el cursor sobre ellas.
-
-Cada opción de compra tiene un botón estilizado en rojo y blanco que redirige automáticamente a WhatsApp con un mensaje personalizado.
-
-Instrucciones para editar:
-Copia el código de abajo y pégalo en un bloc de notas o editor de código (como VS Code).
-
-Guárdalo con el nombre index.html.
-
-Cambia el número de teléfono: Busca la parte que dice 3100000000 en los enlaces de WhatsApp y pon tu número real (con el código de tu país adelante, por ejemplo 57310... para Colombia).
-
-HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLATAFORMAS30DIAS</title>
+    <title>Plataformas30Dias | Premium Streaming</title>
+    <!-- Google Fonts para estilo clásico y elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* --- ESTILOS GENERALES Y FONDO --- */
-        body {
-            background-color: #0b0b0b;
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        :root {
+            --bg-principal: #0d0d0d;
+            --bg-tarjetas: #1a1a1a;
+            --dorado: #c5a880;
+            --dorado-brillo: #e5cda8;
+            --texto-claro: #f5f5f5;
+            --texto-mutado: #a0a0a0;
+            --whatsapp: #25D366;
         }
-
-        /* --- TÍTULO GIGANTE Y LUMINOSO --- */
-        .header-title {
-            font-size: 3.5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            text-align: center;
-            margin: 40px 0;
-            color: #fff;
-            text-shadow: 0 0 10px #ff0055, 
-                         0 0 20px #ff0055, 
-                         0 0 40px #ff0055, 
-                         0 0 80px #ff0055;
-            animation: pulse 2s infinite alternate;
-            letter-spacing: 2px;
-        }
-
-        @keyframes pulse {
-            from { transform: scale(1); text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff0055; }
-            to { transform: scale(1.03); text-shadow: 0 0 15px #ff0055, 0 0 30px #ff0055, 0 0 60px #ff0055, 0 0 90px #ff0055; }
-        }
-
-        /* --- CONTENEDOR DE TARJETAS --- */
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 25px;
-            max-width: 1200px;
-            width: 100%;
-        }
-
-        /* --- CUBÍCULOS / TARJETAS (Efecto llamativo al pasar el mouse) --- */
-        .card {
-            background: #161616;
-            border: 2px solid #222;
-            border-radius: 15px;
-            width: 280px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Animación interactiva de movimiento */
-        .card:hover {
-            transform: translateY(-12px) scale(1.05);
-            border-color: #ff0000;
-            box-shadow: 0 12px 30px rgba(255, 0, 0, 0.2);
-        }
-
-        /* --- IMÁGENES / ICONOS DE LOS TÍTULOS --- */
-        .card-header {
-            font-size: 1.5rem;
-            font-weight: bold;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-        }
-
-        /* Colores específicos solicitados */
-        .stella-title { background: #6a0dad; color: #fff; text-shadow: 0 0 5px #fff; } /* Morado */
-        .telelatino-title { background: #cc0000; color: #fff; text-shadow: 0 0 5px #fff; } /* Rojo */
-        .netflix-title { background: #e50914; color: #fff; }
-        .amazon-title { background: #00a8e1; color: #000; }
-        .disney-title { background: #01147c; color: #fff; }
-        .max-title { background: #002be7; color: #fff; }
-        .paramount-title { background: #0054a6; color: #fff; }
-        .directv-title { background: #00a3e0; color: #fff; }
-        .crunchy-title { background: #df6300; color: #fff; }
-        .plex-title { background: #e5a93b; color: #000; }
-        .vix-title { background: #ff5a00; color: #fff; }
-        .youtube-title { background: #ff0000; color: #fff; }
-        .spotify-title { background: #1ed760; color: #000; }
-
-        /* --- PRECIOS Y OPCIONES --- */
-        .info-group {
-            margin: 12px 0;
-            border-bottom: 1px solid #2a2a2a;
-            padding-bottom: 8px;
-        }
-        .info-group:last-of-type {
-            border-bottom: none;
-        }
-
-        .label {
-            font-size: 0.9rem;
-            color: #aaa;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .price {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #fff;
-        }
-
-        /* --- BOTÓN DE COMPRA ROJO Y BLANCO --- */
-        .btn-whatsapp {
-            display: inline-block;
-            background: linear-gradient(135deg, #ff0000 0%, #b30000 100%);
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            padding: 10px 20px;
-            margin-top: 10px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            width: 80%;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        /* Movimiento extra al pasar sobre el botón */
-        .btn-whatsapp:hover {
-            background: #ffffff;
-            color: #ff0000;
-            border-color: #ff0000;
-            transform: scale(1.08);
-            box-shadow: 0 0 15px #ff0000;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- TÍTULO PRINCIPAL LUMINOSO -->
-    <h1 class="header-title">PLATAFORMAS30DIAS</h1>
-
-    <!-- CONTENEDOR DE CUBÍCULOS -->
-    <div class="container">
-
-        <!-- STELLA TV -->
-        <div class="card">
-            <div class="card-header stella-title">Stella TV</div>
-            <div class="info-group">
-                <span class="label">Planes Disponibles:</span>
-                <span class="price">1, 3, 6 y 12 Meses</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20información%20y%20comprar%20Stella%20TV" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- TELELATINO -->
-        <div class="card">
-            <div class="card-header telelatino-title">Telelatino</div>
-            <div class="info-group">
-                <span class="label">Planes Disponibles:</span>
-                <span class="price">1, 3, 6 y 12 Meses</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20información%20y%20comprar%20Telelatino" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- NETFLIX -->
-        <div class="card">
-            <div class="card-header netflix-title">Netflix</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla</span>
-                <span class="price">$17.000</span>
-            </div>
-            <div class="info-group">
-                <span class="label">2 Pantallas</span>
-                <span class="price">$34.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Netflix" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- AMAZON -->
-        <div class="card">
-            <div class="card-header amazon-title">Amazon Prime</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla Genérica</span>
-                <span class="price">$10.000</span>
-            </div>
-            <div class="info-group">
-                <span class="label">2 Pantallas Original</span>
-                <span class="price">$13.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Amazon" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- DISNEY -->
-        <div class="card">
-            <div class="card-header disney-title">Disney+</div>
-            <div class="info-group">
-                <span class="label">Estándar (1 Pantalla)</span>
-                <span class="price">$11.000</span>
-            </div>
-            <div class="info-group">
-                <span class="label">Premium (1 Pantalla)</span>
-                <span class="price">$16.900</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Disney" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- MAX -->
-        <div class="card">
-            <div class="card-header max-title">Max</div>
-            <div class="info-group">
-                <span class="label">Genérico (1 Pantalla)</span>
-                <span class="price">$11.000</span>
-            </div>
-            <div class="info-group">
-                <span class="label">Original (1 Pantalla)</span>
-                <span class="price">$14.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Max" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- PARAMOUNT -->
-        <div class="card">
-            <div class="card-header paramount-title">Paramount+</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla</span>
-                <span class="price">$10.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Paramount" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- DIRECTV -->
-        <div class="card">
-            <div class="card-header directv-title">DirecTV Go</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla</span>
-                <span class="price">$33.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Directv" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- CRUNCHYROLL -->
-        <div class="card">
-            <div class="card-header crunchy-title">Crunchyroll</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla</span>
-                <span class="price">$10.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Crunchyroll" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- PLEX -->
-        <div class="card">
-            <div class="card-header plex-title">Plex</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla</span>
-                <span class="price">$14.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Plex" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- VIX -->
-        <div class="card">
-            <div class="card-header vix-title">Vix+</div>
-            <div class="info-group">
-                <span class="label">1 Pantalla</span>
-                <span class="price">$10.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Vix" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- YOUTUBE PREMIUM -->
-        <div class="card">
-            <div class="card-header youtube-title">YouTube Premium</div>
-            <div class="info-group">
-                <span class="label">1 Mes</span>
-                <span class="price">$14.500</span>
-            </div>
-            <div class="info-group">
-                <span class="label">2 Meses</span>
-                <span class="price">$26.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20YouTube%20Premium" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-        <!-- SPOTIFY -->
-        <div class="card">
-            <div class="card-header spotify-title">Spotify Premium</div>
-            <div class="info-group">
-                <span class="label">1 Mes</span>
-                <span class="price">$14.500</span>
-            </div>
-            <div class="info-group">
-                <span class="label">2 Meses</span>
-                <span class="price">$26.000</span>
-            </div>
-            <a href="https://wa.me/3100000000?text=Hola,%20quiero%20comprar%20Spotify" target="_blank" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-
-    </div>
-</body>
-</html>
-Características del diseño:
-Encabezados tipo imagen: Se simularon mediante bloques CSS (.card-header) con los colores y branding representativos de cada app (Morado para Stella, Rojo para Telelatino, etc.). Si más adelante quieres cambiarlos por imágenes reales, solo debes reemplazar el texto por una etiqueta <img src="link_de_tu_imagen.png">.
-
-Efecto "Llamativo" y Movimiento: Cuando un usuario pasa el mouse por encima de un cubículo, este hace una transición suave hacia arriba (translateY) y aumenta sutilmente de tamaño, además de iluminar los bordes en color rojo.
-
-Botones Inteligentes: Al hacer clic, abren WhatsApp web o la app móvil con un mensaje pre-armado indicando qué plataforma quiere el cliente.
-
- creas una pagina fondo negro y imagenes de los titulos , de ventas de plataformas digitales en HTML editable que el nombre sea (PLATAFORMAS30DIAS que este grande y luminoso)  y que lleven cubículos de compra directo a un whatsapp en Rojo y blanco que con clic se muevan y se vean llamativos que puedan comprar Stella tv (morado) que tenas 4 opciones de compras 1 mes 3 meses 6 meses y 12 meses separados , Telelatino que tenas 4 opciones de compras 1 mes 3 meses 6 meses y 12 meses separados (Rojo y blanco) Netflix 1 pantalla $17.000 2 Pantallas $34.000 Amazon 1 pantalla $10.000 Generica 2 Pantallas  Original $13.000 Disney estándar 1 pantalla $11.000, Disney Premium 1 Pantallas $16.900 ,Max  Generico 1 pantalla 11.000 Max original 1 pantallas $14.000, Paramount,1 pantalla $10.000 Directv 1 pantalla $33.000 ,Crunchyroll 1 pantalla $10.000 , Plex 1 pantalla $14.000 , Vix 1 pantalla $10.000 , youtobe Premium 1 mes 14.500 2 meses 26.000, Spotify 1 mes 14.500 2 meses 26.000
-
-He creado una página web profesional y moderna diseñada específicamente para la venta de plataformas digitales. La estructura incluye el título luminoso solicitado, fondo oscuro profundo y tarjetas interactivas con efectos de movimiento (hover) y botones de WhatsApp personalizados para cada opción de compra.
-Venta de Plataformas Digitales
-15 may, 14:29
-
-Detalles de la Implementación:
-Título Neón: He utilizado fuentes de Google (Orbitron) con múltiples capas de text-shadow para crear un efecto de letrero de neón que parpadea periódicamente.
-
-Interactividad: Las tarjetas tienen un efecto de "levitación" y escalado al pasar el cursor, lo que las hace muy llamativas para el usuario.
-
-Botones de Compra: Estilizados en Rojo y Blanco con borde blanco sólido. Al pasar el cursor, los colores se invierten.
-
-Enrutamiento de WhatsApp: Cada botón ya tiene configurado un enlace que incluye un mensaje automático indicando el producto exacto que el cliente desea comprar.
-
-Nota: Reemplaza YOUR_NUMBER por tu número de WhatsApp real (incluyendo el código de país).
-
-Tematización:
-
-Stella TV: Tarjeta con acentos morados.
-
-Telelatino: Tarjeta con acentos rojos y blancos con icono destacado.
-
-Secciones Separadas: Tanto Stella como Telelatino tienen sus 4 opciones de meses claramente listadas con botones individuales de compra.
-
-Responsividad: La página se adapta automáticamente a teléfonos móviles, tablets y computadoras de escritorio usando un sistema de rejilla flexible (Grid).
-
- creas una pagina fondo negro y imagenes de los titulos , de ventas de plataformas digitales en HTML editable que el nombre sea (PLATAFORMAS30DIAS que este grande y luminoso) que diga abajo Catálogo de Servicios
-
-Selecciona el servicio o combo que deseas, presiona comprar y contáctanos directo por WhatsApp y que lleven cubículos de compra directo a un whatsapp en Rojo y blanco que con clic se muevan y se vean llamativos que puedan comprar Stella tv (morado) que tenas 4 opciones de compras 1 mes 3 meses 6 meses y 12 meses , Telelatino que tengas 4 opciones de compras 1 mes 3 meses 6 meses y 12 meses (Rojo) Netflix 1 pantalla $17.000 2 Pantallas $34.000 Amazon 1 pantalla $10.000 Generica 2 Pantallas  Original $13.000 Disney estándar 1 pantalla $11.000, Disney Premium 1 Pantallas $16.900 ,Max  Generico 1 pantalla 11.000 Max original 1 pantallas $14.000, Paramount,1 pantalla $10.000 Directv 1 pantalla $33.000 ,Crunchyroll 1 pantalla $10.000 , Plex 1 pantalla $14.000 , Vix 1 pantalla $10.000 , youtobe Premium 1 mes 14.500 2 meses 26.000, Spotify 1 mes 14.500 2 meses 26.000
-
-Su archivo HTML para PLATAFORMAS30DIAS está listo.
-Icono de HTML
- plataformas30dias 
-HTML
-
-He diseñado la página siguiendo exactamente sus especificaciones:
-
-Nombre Luminoso: El título "PLATAFORMAS30DIAS" tiene un efecto de neón rojo vibrante que destaca sobre el fondo negro.
-
-Catálogo de Servicios: He incluido el texto instructivo debajo del título principal.
-
-Interactividad: Las tarjetas (cubículos) tienen un efecto de animación. Al pasar el cursor, se elevan y escalan, y al hacer clic tienen una pequeña vibración táctil para verse más llamativas.
-
-Botones de WhatsApp: Estilizados en rojo y blanco, muy visibles y con efecto "hover" invertido.
-
-Organización:
-
-Stella TV: Título en morado con sus 4 opciones.
-
-Telelatino: Título en rojo con sus 4 opciones.
-
-Resto de plataformas: Cada una con sus precios específicos (Netflix, Amazon, Disney Estándar/Premium, Max Genérico/Original, Paramount, Directv, Crunchyroll, Plex, Vix, YouTube y Spotify).
-
-Nota para edición: Abra el archivo con cualquier editor de texto y busque la palabra TUNUMERO en los enlaces de WhatsApp para colocar su número de contacto real.
-
-
-
-
-
-Gemini es una IA y puede cometer errores.
-
-
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PLATAFORMAS30DIAS - Catálogo</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Orbitron:wght@500;900&display=swap');
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: #000000;
-            color: #ffffff;
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
             font-family: 'Montserrat', sans-serif;
             line-height: 1.6;
-            padding: 40px 20px;
         }
 
+        /* --- MENÚ DE NAVEGACIÓN --- */
         header {
-            text-align: center;
-            margin-bottom: 60px;
+            background-color: rgba(13, 13, 13, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
         }
 
-        .main-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 900;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 80px #ff0000;
-            margin-bottom: 15px;
-        }
-
-        .subtitle {
-            font-size: 1.4rem;
-            color: #ff0000;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .instruction {
-            font-size: 1rem;
-            color: #cccccc;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
+        .navbar {
             max-width: 1200px;
             margin: 0 auto;
-        }
-
-        .card {
-            background: #111111;
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
-            border: 1px solid #222;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: translateY(-10px) scale(1.03);
-            border-color: #ff0000;
-            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
-        }
-
-        .card:active {
-            transform: scale(0.95);
-        }
-
-        .title-box {
-            font-size: 1.6rem;
-            font-weight: 900;
-            padding: 10px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        /* Colores de Títulos */
-        .stella { background: #6a0dad; color: #fff; box-shadow: 0 0 15px #6a0dad; }
-        .telelatino { background: #ff0000; color: #fff; box-shadow: 0 0 15px #ff0000; }
-        .netflix { background: #e50914; color: #fff; }
-        .amazon { background: #00a8e1; color: #fff; }
-        .disney { background: #0063e5; color: #fff; }
-        .max { background: #002be7; color: #fff; }
-        .generic { background: #333; color: #fff; }
-
-        .price-list {
-            margin: 15px 0;
-            text-align: left;
-        }
-
-        .price-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px solid #222;
+            padding: 1.2rem 2rem;
         }
 
-        .price-item:last-child {
-            border-bottom: none;
-        }
-
-        .price-value {
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .btn-whatsapp {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            margin-top: 15px;
-            background-color: #ff0000;
-            color: #ffffff;
-            border: 2px solid #ffffff;
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--dorado);
             text-decoration: none;
-            font-weight: 900;
-            border-radius: 50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-size: 0.9rem;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--dorado);
+        }
+
+        /* --- SECCIÓN INICIO (HERO) --- */
+        #inicio {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            background: linear-gradient(rgba(13,13,13,0.8), rgba(13,13,13,0.95)), url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--dorado);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: var(--texto-mutado);
+        }
+
+        .btn-primario {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: transparent;
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
             transition: all 0.3s ease;
         }
 
+        .btn-primario:hover {
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
+        }
+
+        /* --- SECCIÓN COMPRAS (TV CUBÍCULOS) --- */
+        .seccion-contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .titulo-seccion {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dorado);
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .grid-tv {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 15fr));
+            gap: 2.5rem;
+            justify-content: center;
+        }
+
+        /* Estructura de Cubículo tipo Android TV */
+        .tv-cubiculo {
+            background-color: #050505;
+            border-radius: 16px;
+            padding: 15px;
+            border: 4px solid #222;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7), inset 0 0 20px rgba(0,0,0,0.9);
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s;
+        }
+
+        /* Animación y Movimiento Llamativo */
+        .tv-cubiculo:hover {
+            transform: scale(1.05) translateY(-5px);
+            border-color: var(--dorado);
+            box-shadow: 0 15px 35px rgba(197, 168, 128, 0.2), inset 0 0 10px rgba(255,255,255,0.05);
+        }
+
+        /* Personalización de colores específicos solicitados */
+        .tv-cubiculo.stella:hover { border-color: #8a2be2; box-shadow: 0 15px 35px rgba(138, 43, 226, 0.3); }
+        .tv-cubiculo.telelatino:hover { border-color: #ff0000; box-shadow: 0 15px 35px rgba(255, 0, 0, 0.3); }
+
+        .pantalla-interna {
+            background-color: var(--bg-tarjetas);
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .brand-logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Colores de logos de marcas */
+        .stella .brand-logo { color: #a855f7; }
+        .telelatino .brand-logo { color: #ef4444; }
+        .netflix .brand-logo { color: #e50914; }
+        .amazon .brand-logo { color: #ff9900; }
+        .disney .brand-logo { color: #00eaff; }
+        .max .brand-logo { color: #0026ff; }
+        .paramount .brand-logo { color: #0066ff; }
+        .directv .brand-logo { color: #00aae4; }
+        .crunchyroll .brand-logo { color: #ff6600; }
+        .plex .brand-logo { color: #e5a93b; }
+        .vix .brand-logo { color: #ff4500; }
+        .youtube .brand-logo { color: #ff0000; }
+        .spotify .brand-logo { color: #1ed760; }
+
+        .tv-cubiculo h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--texto-claro);
+        }
+
+        /* Selectores de opciones */
+        .opciones-compra {
+            width: 100%;
+            padding: 0.6rem;
+            background-color: #111;
+            color: var(--texto-claro);
+            border: 1px solid #333;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+
+        .opciones-compra:focus {
+            border-color: var(--dorado);
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--whatsapp);
+            color: #fff;
+            padding: 0.7rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+
         .btn-whatsapp:hover {
-            background-color: #ffffff;
-            color: #ff0000;
-            border-color: #ff0000;
+            background-color: #1ebd59;
+            transform: translateY(-2px);
+        }
+
+        /* --- MEDIOS DE PAGO --- */
+        #pagos {
+            background-color: #111;
+            border-top: 1px solid rgba(197, 168, 128, 0.1);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        .grid-pagos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tarjeta-pago {
+            background-color: var(--bg-tarjetas);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        .tarjeta-pago h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .pago-nequi { color: #f45c9f; }
+        .pago-daviplata { color: #e1001a; }
+        .pago-dale { color: #00ffcc; }
+        .pago-breb { color: #cbd5e1; }
+
+        .numero-cuenta {
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 1rem;
+            color: var(--texto-claro);
+        }
+
+        .btn-copiar {
+            background-color: #222;
+            color: var(--dorado);
+            border: 1px solid var(--dorado);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-copiar:hover {
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+        }
+
+        /* --- QUIÉNES SOMOS --- */
+        .contenido-nosotros {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contenido-nosotros p {
+            color: var(--texto-mutado);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- CONTACTO --- */
+        .formulario-contacto {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--bg-tarjetas);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        .grupo-control {
+            margin-bottom: 1.5rem;
+        }
+
+        .grupo-control label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dorado);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .grupo-control input, .grupo-control textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #0d0d0d;
+            border: 1px solid #333;
+            color: var(--texto-claro);
+            border-radius: 4px;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .grupo-control input:focus, .grupo-control textarea:focus {
+            border-color: var(--dorado);
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--dorado-brillo);
         }
 
         footer {
             text-align: center;
-            margin-top: 80px;
-            padding: 20px;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: var(--texto-mutado);
             border-top: 1px solid #222;
-            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero-content h1 { font-size: 2rem; }
+            .titulo-seccion { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- MENÚ DE NAVEGACIÓN -->
     <header>
-        <h1 class="main-title">PLATAFORMAS30DIAS</h1>
-        <p class="subtitle">Catálogo de Servicios</p>
-        <p class="instruction">Selecciona el servicio o combo que deseas, presiona comprar y contáctanos directo por WhatsApp</p>
+        <nav class="navbar">
+            <a href="#inicio" class="logo">Plataformas30Dias</a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#compras">Catálogo</a></li>
+                <li><a href="#pagos">Pagos</a></li>
+                <li><a href="#nosotros">Quiénes Somos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <div class="grid">
-        <!-- STELLA TV -->
-        <div class="card">
-            <div class="title-box stella">Stella TV</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Mes</span> <span class="price-value">Premium</span></div>
-                <div class="price-item"><span>3 Meses</span> <span class="price-value">Ahorro</span></div>
-                <div class="price-item"><span>6 Meses</span> <span class="price-value">Semestral</span></div>
-                <div class="price-item"><span>12 Meses</span> <span class="price-value">Anual</span></div>
-            </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
+    <!-- INICIO (HERO) -->
+    <section id="inicio">
+        <div class="hero-content">
+            <h1>ENTRETENIMIENTO PREMIUM</h1>
+            <p>Acceso instantáneo a tus plataformas de streaming favoritas con la mayor estabilidad del mercado.</p>
+            <a href="#compras" class="btn-primario">Ver Catálogo</a>
         </div>
+    </section>
 
-        <!-- TELELATINO -->
-        <div class="card">
-            <div class="title-box telelatino">Telelatino</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Mes</span> <span class="price-value">Activo</span></div>
-                <div class="price-item"><span>3 Meses</span> <span class="price-value">Promo</span></div>
-                <div class="price-item"><span>6 Meses</span> <span class="price-value">Familiar</span></div>
-                <div class="price-item"><span>12 Meses</span> <span class="price-value">Full</span></div>
+    <!-- SECCIÓN COMPRAS (CUBÍCULOS TV) -->
+    <section id="compras" class="seccion-contenedor">
+        <h2 class="titulo-seccion">Elige tu Pantalla</h2>
+        <div class="grid-tv">
+
+            <!-- STELLA TV -->
+            <div class="tv-cubiculo stella">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-solid fa-tv"></i></div>
+                    <h3>Stella TV</h3>
+                    <select class="opciones-compra" id="prod-stella">
+                        <option value="1 Mes - $42.000">1 Mes — $42.000</option>
+                        <option value="3 Meses">3 Meses</option>
+                        <option value="6 Meses">6 Meses</option>
+                        <option value="12 Meses">12 Meses</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Stella TV', 'prod-stella')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- NETFLIX -->
-        <div class="card">
-            <div class="title-box netflix">Netflix</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$17.000</span></div>
-                <div class="price-item"><span>2 Pantallas</span> <span class="price-value">$34.000</span></div>
+            <!-- TELELATINO -->
+            <div class="tv-cubiculo telelatino">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-solid fa-play"></i></div>
+                    <h3>Telelatino</h3>
+                    <select class="opciones-compra" id="prod-telelatino">
+                        <option value="1 Mes - $39.000">1 Mes — $39.000</option>
+                        <option value="3 Meses">3 Meses</option>
+                        <option value="6 Meses">6 Meses</option>
+                        <option value="12 Meses">12 Meses</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Telelatino', 'prod-telelatino')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- AMAZON -->
-        <div class="card">
-            <div class="title-box amazon">Amazon Prime</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$10.000</span></div>
-                <div class="price-item"><span>2 Pant. Original</span> <span class="price-value">$13.000</span></div>
+            <!-- NETFLIX -->
+            <div class="tv-cubiculo netflix">
+                <div class="pantalla-interna">
+                    <div class="brand-logo">Netflix</div>
+                    <h3>Cuentas Premium</h3>
+                    <select class="opciones-compra" id="prod-netflix">
+                        <option value="1 Pantalla - $17.000">1 Pantalla — $17.000</option>
+                        <option value="2 Pantallas - $34.000">2 Pantallas — $34.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Netflix', 'prod-netflix')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- DISNEY ESTANDAR -->
-        <div class="card">
-            <div class="title-box disney">Disney Estándar</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$11.000</span></div>
+            <!-- AMAZON -->
+            <div class="tv-cubiculo amazon">
+                <div class="pantalla-interna">
+                    <div class="brand-logo">Prime</div>
+                    <h3>Amazon Video</h3>
+                    <select class="opciones-compra" id="prod-amazon">
+                        <option value="1 Pantalla Genérica - $10.000">1 Pantalla Genérica — $10.000</option>
+                        <option value="2 Pantallas Original - $13.000">2 Pantallas Original — $13.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Amazon Prime', 'prod-amazon')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- DISNEY PREMIUM -->
-        <div class="card">
-            <div class="title-box disney" style="background:#001e4d">Disney Premium</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$16.900</span></div>
+            <!-- DISNEY -->
+            <div class="tv-cubiculo disney">
+                <div class="pantalla-interna">
+                    <div class="brand-logo">Disney+</div>
+                    <h3>Disney Plus</h3>
+                    <select class="opciones-compra" id="prod-disney">
+                        <option value="Estándar 1 Pantalla - $11.000">Estándar 1 Pantalla — $11.000</option>
+                        <option value="Premium 1 Pantalla - $16.900">Premium 1 Pantalla — $16.900</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Disney+', 'prod-disney')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- MAX GENERICO -->
-        <div class="card">
-            <div class="title-box max" style="background:#001e4d">Max Genérico</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$11.000</span></div>
+            <!-- MAX -->
+            <div class="tv-cubiculo max">
+                <div class="pantalla-interna">
+                    <div class="brand-logo">MAX</div>
+                    <h3>HBO Max</h3>
+                    <select class="opciones-compra" id="prod-max">
+                        <option value="Genérico 1 Pantalla - $11.000">Genérico 1 Pantalla — $11.000</option>
+                        <option value="Original 1 Pantalla - $14.000">Original 1 Pantalla — $14.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('MAX', 'prod-max')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- MAX ORIGINAL -->
-        <div class="card">
-            <div class="title-box max">Max Original</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$14.000</span></div>
+            <!-- PARAMOUNT -->
+            <div class="tv-cubiculo paramount">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-solid fa-mountain"></i></div>
+                    <h3>Paramount+</h3>
+                    <select class="opciones-compra" id="prod-paramount">
+                        <option value="1 Pantalla - $10.000">1 Pantalla — $10.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Paramount+', 'prod-paramount')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- PARAMOUNT -->
-        <div class="card">
-            <div class="title-box generic" style="background:#0054a6">Paramount</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$10.000</span></div>
+            <!-- DIRECTV -->
+            <div class="tv-cubiculo directv">
+                <div class="pantalla-interna">
+                    <div class="brand-logo">DirecTV</div>
+                    <h3>DGO Go</h3>
+                    <select class="opciones-compra" id="prod-directv">
+                        <option value="1 Pantalla - $33.000">1 Pantalla — $33.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Directv', 'prod-directv')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- DIRECTV -->
-        <div class="card">
-            <div class="title-box generic" style="background:#00a3e0">Directv Go</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$33.000</span></div>
+            <!-- CRUNCHYROLL -->
+            <div class="tv-cubiculo crunchyroll">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-solid fa-circle-dot"></i></div>
+                    <h3>Crunchyroll</h3>
+                    <select class="opciones-compra" id="prod-crunchyroll">
+                        <option value="1 Pantalla - $10.000">1 Pantalla — $10.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Crunchyroll', 'prod-crunchyroll')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- CRUNCHYROLL -->
-        <div class="card">
-            <div class="title-box generic" style="background:#f47521">Crunchyroll</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$10.000</span></div>
+            <!-- PLEX -->
+            <div class="tv-cubiculo plex">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-solid fa-square-play"></i></div>
+                    <h3>Plex TV</h3>
+                    <select class="opciones-compra" id="prod-plex">
+                        <option value="1 Pantalla - $14.000">1 Pantalla — $14.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Plex', 'prod-plex')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- PLEX -->
-        <div class="card">
-            <div class="title-box generic" style="background:#e5a00d">Plex</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$14.000</span></div>
+            <!-- VIX -->
+            <div class="tv-cubiculo vix">
+                <div class="pantalla-interna">
+                    <div class="brand-logo">ViX+</div>
+                    <h3>ViX Premium</h3>
+                    <select class="opciones-compra" id="prod-vix">
+                        <option value="1 Pantalla - $10.000">1 Pantalla — $10.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Vix', 'prod-vix')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- VIX -->
-        <div class="card">
-            <div class="title-box generic" style="background:#ff5a00">Vix+</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Pantalla</span> <span class="price-value">$10.000</span></div>
+            <!-- YOUTUBE -->
+            <div class="tv-cubiculo youtube">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-brands fa-youtube"></i></div>
+                    <h3>YouTube Premium</h3>
+                    <select class="opciones-compra" id="prod-youtube">
+                        <option value="1 Mes - $14.500">1 Mes — $14.500</option>
+                        <option value="2 Meses - $26.000">2 Meses — $26.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('YouTube Premium', 'prod-youtube')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- YOUTUBE -->
-        <div class="card">
-            <div class="title-box generic" style="background:#f00">YouTube Premium</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Mes</span> <span class="price-value">$14.500</span></div>
-                <div class="price-item"><span>2 Meses</span> <span class="price-value">$26.000</span></div>
+            <!-- SPOTIFY -->
+            <div class="tv-cubiculo spotify">
+                <div class="pantalla-interna">
+                    <div class="brand-logo"><i class="fa-brands fa-spotify"></i></div>
+                    <h3>Spotify Premium</h3>
+                    <select class="opciones-compra" id="prod-spotify">
+                        <option value="1 Mes - $14.500">1 Mes — $14.500</option>
+                        <option value="2 Meses - $26.000">2 Meses — $26.000</option>
+                    </select>
+                    <button class="btn-whatsapp" onclick="comprar('Spotify', 'prod-spotify')">
+                        <i class="fa-brands fa-whatsapp"></i> Comprar Directo
+                    </button>
+                </div>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
 
-        <!-- SPOTIFY -->
-        <div class="card">
-            <div class="title-box generic" style="background:#1db954">Spotify</div>
-            <div class="price-list">
-                <div class="price-item"><span>1 Mes</span> <span class="price-value">$14.500</span></div>
-                <div class="price-item"><span>2 Meses</span> <span class="price-value">$26.000</span></div>
+        </div>
+    </section>
+
+    <!-- MEDIOS DE PAGO -->
+    <section id="pagos" class="seccion-contenedor">
+        <h2 class="titulo-seccion">Medios de Pago</h2>
+        <div class="grid-pagos">
+            
+            <div class="tarjeta-pago">
+                <h4 class="pago-nequi">NEQUI</h4>
+                <span class="numero-cuenta" id="nequi">3024509152</span>
+                <button class="btn-copiar" onclick="copiarTexto('nequi')">Copia y Pega</button>
             </div>
-            <a href="https://wa.me/TUNUMERO" class="btn-whatsapp">Comprar Ahora</a>
-        </div>
-    </div>
 
+            <div class="tarjeta-pago">
+                <h4 class="pago-daviplata">DAVIPLATA</h4>
+                <span class="numero-cuenta" id="daviplata">3024509152</span>
+                <button class="btn-copiar" onclick="copiarTexto('daviplata')">Copia y Pega</button>
+            </div>
+
+            <div class="tarjeta-pago">
+                <h4 class="pago-dale">DALE</h4>
+                <span class="numero-cuenta" id="dale">@DLANM32502</span>
+                <button class="btn-copiar" onclick="copiarTexto('dale')">Copia y Pega</button>
+            </div>
+
+            <div class="tarjeta-pago">
+                <h4 class="pago-breb">BRE-B</h4>
+                <span class="numero-cuenta" id="breb">3024509152</span>
+                <button class="btn-copiar" onclick="copiarTexto('breb')">Copia y Pega</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="nosotros" class="seccion-contenedor">
+        <h2 class="titulo-seccion">Quiénes Somos</h2>
+        <div class="contenido-nosotros">
+            <p>En <strong>Plataformas30Dias</strong> somos proveedores líderes de servicios de entretenimiento digital. Brindamos licencias de streaming estables, seguras y garantizadas para que disfrutes de tus series, películas y música favorita sin interrupciones.</p>
+            <p>Nos enfocamos en ofrecer una experiencia de compra rápida mediante atención personalizada directa, respaldada por un soporte continuo durante la vigencia de tu plan.</p>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto" class="seccion-contenedor">
+        <h2 class="titulo-seccion">Formulario de Contacto</h2>
+        <form class="formulario-contacto" onsubmit="enviarFormulario(event)">
+            <div class="grupo-control">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" required placeholder="Tu nombre">
+            </div>
+            <div class="grupo-control">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" required placeholder="tu@correo.com">
+            </div>
+            <div class="grupo-control">
+                <label for="mensaje">Mensaje o Duda</label>
+                <textarea id="mensaje" rows="5" required placeholder="¿En qué te podemos ayudar?"></textarea>
+            </div>
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
     <footer>
-        &copy; 2024 PLATAFORMAS30DIAS. Todos los derechos reservados.
+        <p>&copy; 2026 Plataformas30Dias. Todos los derechos reservados. Diseñado con elegancia premium.</p>
     </footer>
 
+    <!-- LOGICA SCRIPT -->
+    <script>
+        // Configura aquí tu número de WhatsApp de ventas (sin espacios ni el símbolo +)
+        const NUMERO_WHATSAPP = "573024509152"; 
+
+        // Función para comprar a través de WhatsApp
+        function comprar(plataforma, idSelect) {
+            const selectElement = document.getElementById(idSelect);
+            const opcionSeleccionada = selectElement.value;
+            
+            const mensaje = `Hola Plataformas30Dias, estoy interesado en adquirir: ${plataforma} - Opción: ${opcionSeleccionada}. ¿Me indicas los pasos a seguir?`;
+            const urlEncoded = encodeURIComponent(mensaje);
+            
+            window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${urlEncoded}`, '_blank');
+        }
+
+        // Función para copiar cuentas bancarias al portapapeles
+        function copiarTexto(id) {
+            const texto = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                alert("Copiado al portapapeles: " + texto);
+            }).catch(err => {
+                console.error('Error al copiar el texto: ', err);
+            });
+        }
+
+        // Función simulada para envío de formulario de contacto
+        function enviarFormulario(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            alert(`Gracias por escribirnos, ${nombre}. Nos pondremos en contacto contigo a la brevedad.`);
+            event.target.reset();
+        }
+    </script>
 </body>
 </html>
